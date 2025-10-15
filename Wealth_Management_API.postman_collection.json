@@ -1,0 +1,684 @@
+{
+	"info": {
+		"_postman_id": "wealth-management-api",
+		"name": "Wealth Management API",
+		"description": "Complete API collection for Wealth Management Backend with all CRUD operations for Income, Assets, Liabilities, and Credit Cards",
+		"schema": "https://schema.getpostman.com/json/collection/v2.1.0/collection.json"
+	},
+	"item": [
+		{
+			"name": "Health Check",
+			"item": [
+				{
+					"name": "Get Health Status",
+					"request": {
+						"method": "GET",
+						"header": [],
+						"url": {
+							"raw": "{{base_url}}/health",
+							"host": [
+								"{{base_url}}"
+							],
+							"path": [
+								"health"
+							]
+						},
+						"description": "Check the health status of the API"
+					},
+					"response": []
+				}
+			]
+		},
+		{
+			"name": "Income Management",
+			"item": [
+				{
+					"name": "Get All Incomes",
+					"request": {
+						"method": "GET",
+						"header": [],
+						"url": {
+							"raw": "{{base_url}}/incomes",
+							"host": [
+								"{{base_url}}"
+							],
+							"path": [
+								"incomes"
+							]
+						},
+						"description": "Retrieve all income records"
+					},
+					"response": []
+				},
+				{
+					"name": "Get Income by ID",
+					"request": {
+						"method": "GET",
+						"header": [],
+						"url": {
+							"raw": "{{base_url}}/incomes/{{income_id}}",
+							"host": [
+								"{{base_url}}"
+							],
+							"path": [
+								"incomes",
+								"{{income_id}}"
+							]
+						},
+						"description": "Get a specific income record by ID"
+					},
+					"response": []
+				},
+				{
+					"name": "Create New Income",
+					"request": {
+						"method": "POST",
+						"header": [
+							{
+								"key": "Content-Type",
+								"value": "application/json"
+							}
+						],
+						"body": {
+							"mode": "raw",
+							"raw": "{\n  \"incomeSource\": \"Software Engineer Salary\",\n  \"amount\": 75000,\n  \"interestRate\": 0\n}"
+						},
+						"url": {
+							"raw": "{{base_url}}/incomes",
+							"host": [
+								"{{base_url}}"
+							],
+							"path": [
+								"incomes"
+							]
+						},
+						"description": "Create a new income record"
+					},
+					"response": []
+				},
+				{
+					"name": "Update Income",
+					"request": {
+						"method": "PUT",
+						"header": [
+							{
+								"key": "Content-Type",
+								"value": "application/json"
+							}
+						],
+						"body": {
+							"mode": "raw",
+							"raw": "{\n  \"incomeSource\": \"Senior Software Engineer Salary\",\n  \"amount\": 85000,\n  \"interestRate\": 0\n}"
+						},
+						"url": {
+							"raw": "{{base_url}}/incomes/{{income_id}}",
+							"host": [
+								"{{base_url}}"
+							],
+							"path": [
+								"incomes",
+								"{{income_id}}"
+							]
+						},
+						"description": "Update an existing income record"
+					},
+					"response": []
+				},
+				{
+					"name": "Delete Income",
+					"request": {
+						"method": "DELETE",
+						"header": [],
+						"url": {
+							"raw": "{{base_url}}/incomes/{{income_id}}",
+							"host": [
+								"{{base_url}}"
+							],
+							"path": [
+								"incomes",
+								"{{income_id}}"
+							]
+						},
+						"description": "Delete an income record"
+					},
+					"response": []
+				}
+			]
+		},
+		{
+			"name": "Asset Management",
+			"item": [
+				{
+					"name": "Get All Assets",
+					"request": {
+						"method": "GET",
+						"header": [],
+						"url": {
+							"raw": "{{base_url}}/assets",
+							"host": [
+								"{{base_url}}"
+							],
+							"path": [
+								"assets"
+							]
+						},
+						"description": "Retrieve all asset records"
+					},
+					"response": []
+				},
+				{
+					"name": "Get Asset by ID",
+					"request": {
+						"method": "GET",
+						"header": [],
+						"url": {
+							"raw": "{{base_url}}/assets/{{asset_id}}",
+							"host": [
+								"{{base_url}}"
+							],
+							"path": [
+								"assets",
+								"{{asset_id}}"
+							]
+						},
+						"description": "Get a specific asset record by ID"
+					},
+					"response": []
+				},
+				{
+					"name": "Create New Asset",
+					"request": {
+						"method": "POST",
+						"header": [
+							{
+								"key": "Content-Type",
+								"value": "application/json"
+							}
+						],
+						"body": {
+							"mode": "raw",
+							"raw": "{\n  \"name\": \"Primary Residence\",\n  \"assetType\": \"Real Estate\",\n  \"currentValue\": 450000,\n  \"interestRate\": 3.5\n}"
+						},
+						"url": {
+							"raw": "{{base_url}}/assets",
+							"host": [
+								"{{base_url}}"
+							],
+							"path": [
+								"assets"
+							]
+						},
+						"description": "Create a new asset record"
+					},
+					"response": []
+				},
+				{
+					"name": "Update Asset",
+					"request": {
+						"method": "PUT",
+						"header": [
+							{
+								"key": "Content-Type",
+								"value": "application/json"
+							}
+						],
+						"body": {
+							"mode": "raw",
+							"raw": "{\n  \"name\": \"Primary Residence\",\n  \"assetType\": \"Real Estate\",\n  \"currentValue\": 470000,\n  \"interestRate\": 3.5\n}"
+						},
+						"url": {
+							"raw": "{{base_url}}/assets/{{asset_id}}",
+							"host": [
+								"{{base_url}}"
+							],
+							"path": [
+								"assets",
+								"{{asset_id}}"
+							]
+						},
+						"description": "Update an existing asset record"
+					},
+					"response": []
+				},
+				{
+					"name": "Delete Asset",
+					"request": {
+						"method": "DELETE",
+						"header": [],
+						"url": {
+							"raw": "{{base_url}}/assets/{{asset_id}}",
+							"host": [
+								"{{base_url}}"
+							],
+							"path": [
+								"assets",
+								"{{asset_id}}"
+							]
+						},
+						"description": "Delete an asset record"
+					},
+					"response": []
+				}
+			]
+		},
+		{
+			"name": "Liability Management",
+			"item": [
+				{
+					"name": "Get All Liabilities",
+					"request": {
+						"method": "GET",
+						"header": [],
+						"url": {
+							"raw": "{{base_url}}/liabilities",
+							"host": [
+								"{{base_url}}"
+							],
+							"path": [
+								"liabilities"
+							]
+						},
+						"description": "Retrieve all liability records"
+					},
+					"response": []
+				},
+				{
+					"name": "Get Liability by ID",
+					"request": {
+						"method": "GET",
+						"header": [],
+						"url": {
+							"raw": "{{base_url}}/liabilities/{{liability_id}}",
+							"host": [
+								"{{base_url}}"
+							],
+							"path": [
+								"liabilities",
+								"{{liability_id}}"
+							]
+						},
+						"description": "Get a specific liability record by ID"
+					},
+					"response": []
+				},
+				{
+					"name": "Create New Liability",
+					"request": {
+						"method": "POST",
+						"header": [
+							{
+								"key": "Content-Type",
+								"value": "application/json"
+							}
+						],
+						"body": {
+							"mode": "raw",
+							"raw": "{\n  \"name\": \"Home Mortgage\",\n  \"type\": \"Mortgage\",\n  \"balance\": 320000,\n  \"rate\": 3.5\n}"
+						},
+						"url": {
+							"raw": "{{base_url}}/liabilities",
+							"host": [
+								"{{base_url}}"
+							],
+							"path": [
+								"liabilities"
+							]
+						},
+						"description": "Create a new liability record"
+					},
+					"response": []
+				},
+				{
+					"name": "Update Liability",
+					"request": {
+						"method": "PUT",
+						"header": [
+							{
+								"key": "Content-Type",
+								"value": "application/json"
+							}
+						],
+						"body": {
+							"mode": "raw",
+							"raw": "{\n  \"name\": \"Home Mortgage\",\n  \"type\": \"Mortgage\",\n  \"balance\": 300000,\n  \"rate\": 3.5\n}"
+						},
+						"url": {
+							"raw": "{{base_url}}/liabilities/{{liability_id}}",
+							"host": [
+								"{{base_url}}"
+							],
+							"path": [
+								"liabilities",
+								"{{liability_id}}"
+							]
+						},
+						"description": "Update an existing liability record"
+					},
+					"response": []
+				},
+				{
+					"name": "Delete Liability",
+					"request": {
+						"method": "DELETE",
+						"header": [],
+						"url": {
+							"raw": "{{base_url}}/liabilities/{{liability_id}}",
+							"host": [
+								"{{base_url}}"
+							],
+							"path": [
+								"liabilities",
+								"{{liability_id}}"
+							]
+						},
+						"description": "Delete a liability record"
+					},
+					"response": []
+				}
+			]
+		},
+		{
+			"name": "Credit Card Management",
+			"item": [
+				{
+					"name": "Get All Credit Cards",
+					"request": {
+						"method": "GET",
+						"header": [],
+						"url": {
+							"raw": "{{base_url}}/credit-cards",
+							"host": [
+								"{{base_url}}"
+							],
+							"path": [
+								"credit-cards"
+							]
+						},
+						"description": "Retrieve all credit card records"
+					},
+					"response": []
+				},
+				{
+					"name": "Get Credit Card by ID",
+					"request": {
+						"method": "GET",
+						"header": [],
+						"url": {
+							"raw": "{{base_url}}/credit-cards/{{credit_card_id}}",
+							"host": [
+								"{{base_url}}"
+							],
+							"path": [
+								"credit-cards",
+								"{{credit_card_id}}"
+							]
+						},
+						"description": "Get a specific credit card record by ID"
+					},
+					"response": []
+				},
+				{
+					"name": "Create New Credit Card",
+					"request": {
+						"method": "POST",
+						"header": [
+							{
+								"key": "Content-Type",
+								"value": "application/json"
+							}
+						],
+						"body": {
+							"mode": "raw",
+							"raw": "{\n  \"name\": \"Chase Sapphire Preferred\",\n  \"balance\": 2500,\n  \"apr\": 18.99,\n  \"creditLimit\": 15000\n}"
+						},
+						"url": {
+							"raw": "{{base_url}}/credit-cards",
+							"host": [
+								"{{base_url}}"
+							],
+							"path": [
+								"credit-cards"
+							]
+						},
+						"description": "Create a new credit card record"
+					},
+					"response": []
+				},
+				{
+					"name": "Update Credit Card",
+					"request": {
+						"method": "PUT",
+						"header": [
+							{
+								"key": "Content-Type",
+								"value": "application/json"
+							}
+						],
+						"body": {
+							"mode": "raw",
+							"raw": "{\n  \"name\": \"Chase Sapphire Preferred\",\n  \"balance\": 2000,\n  \"apr\": 18.99,\n  \"creditLimit\": 15000\n}"
+						},
+						"url": {
+							"raw": "{{base_url}}/credit-cards/{{credit_card_id}}",
+							"host": [
+								"{{base_url}}"
+							],
+							"path": [
+								"credit-cards",
+								"{{credit_card_id}}"
+							]
+						},
+						"description": "Update an existing credit card record"
+					},
+					"response": []
+				},
+				{
+					"name": "Delete Credit Card",
+					"request": {
+						"method": "DELETE",
+						"header": [],
+						"url": {
+							"raw": "{{base_url}}/credit-cards/{{credit_card_id}}",
+							"host": [
+								"{{base_url}}"
+							],
+							"path": [
+								"credit-cards",
+								"{{credit_card_id}}"
+							]
+						},
+						"description": "Delete a credit card record"
+					},
+					"response": []
+				}
+			]
+		},
+		{
+			"name": "Sample Data",
+			"item": [
+				{
+					"name": "Create Sample Income",
+					"request": {
+						"method": "POST",
+						"header": [
+							{
+								"key": "Content-Type",
+								"value": "application/json"
+							}
+						],
+						"body": {
+							"mode": "raw",
+							"raw": "{\n  \"incomeSource\": \"Freelance Web Development\",\n  \"amount\": 5000,\n  \"interestRate\": 0\n}"
+						},
+						"url": {
+							"raw": "{{base_url}}/incomes",
+							"host": [
+								"{{base_url}}"
+							],
+							"path": [
+								"incomes"
+							]
+						},
+						"description": "Create sample income data for testing"
+					},
+					"response": []
+				},
+				{
+					"name": "Create Sample Asset - Stocks",
+					"request": {
+						"method": "POST",
+						"header": [
+							{
+								"key": "Content-Type",
+								"value": "application/json"
+							}
+						],
+						"body": {
+							"mode": "raw",
+							"raw": "{\n  \"name\": \"Apple Inc. (AAPL)\",\n  \"assetType\": \"Stocks\",\n  \"currentValue\": 15000,\n  \"interestRate\": 0\n}"
+						},
+						"url": {
+							"raw": "{{base_url}}/assets",
+							"host": [
+								"{{base_url}}"
+							],
+							"path": [
+								"assets"
+							]
+						},
+						"description": "Create sample stock asset"
+					},
+					"response": []
+				},
+				{
+					"name": "Create Sample Asset - Savings",
+					"request": {
+						"method": "POST",
+						"header": [
+							{
+								"key": "Content-Type",
+								"value": "application/json"
+							}
+						],
+						"body": {
+							"mode": "raw",
+							"raw": "{\n  \"name\": \"High-Yield Savings Account\",\n  \"assetType\": \"Savings Account\",\n  \"currentValue\": 25000,\n  \"interestRate\": 4.5\n}"
+						},
+						"url": {
+							"raw": "{{base_url}}/assets",
+							"host": [
+								"{{base_url}}"
+							],
+							"path": [
+								"assets"
+							]
+						},
+						"description": "Create sample savings account asset"
+					},
+					"response": []
+				},
+				{
+					"name": "Create Sample Liability - Auto Loan",
+					"request": {
+						"method": "POST",
+						"header": [
+							{
+								"key": "Content-Type",
+								"value": "application/json"
+							}
+						],
+						"body": {
+							"mode": "raw",
+							"raw": "{\n  \"name\": \"Toyota Camry Auto Loan\",\n  \"type\": \"Auto Loan\",\n  \"balance\": 18000,\n  \"rate\": 4.2\n}"
+						},
+						"url": {
+							"raw": "{{base_url}}/liabilities",
+							"host": [
+								"{{base_url}}"
+							],
+							"path": [
+								"liabilities"
+							]
+						},
+						"description": "Create sample auto loan liability"
+					},
+					"response": []
+				},
+				{
+					"name": "Create Sample Credit Card",
+					"request": {
+						"method": "POST",
+						"header": [
+							{
+								"key": "Content-Type",
+								"value": "application/json"
+							}
+						],
+						"body": {
+							"mode": "raw",
+							"raw": "{\n  \"name\": \"Capital One Venture Rewards\",\n  \"balance\": 1200,\n  \"apr\": 22.99,\n  \"creditLimit\": 8000\n}"
+						},
+						"url": {
+							"raw": "{{base_url}}/credit-cards",
+							"host": [
+								"{{base_url}}"
+							],
+							"path": [
+								"credit-cards"
+							]
+						},
+						"description": "Create sample credit card"
+					},
+					"response": []
+				}
+			]
+		}
+	],
+	"event": [
+		{
+			"listen": "prerequest",
+			"script": {
+				"type": "text/javascript",
+				"exec": [
+					""
+				]
+			}
+		},
+		{
+			"listen": "test",
+			"script": {
+				"type": "text/javascript",
+				"exec": [
+					""
+				]
+			}
+		}
+	],
+	"variable": [
+		{
+			"key": "base_url",
+			"value": "http://localhost:4000/api",
+			"type": "string"
+		},
+		{
+			"key": "income_id",
+			"value": "",
+			"type": "string"
+		},
+		{
+			"key": "asset_id",
+			"value": "",
+			"type": "string"
+		},
+		{
+			"key": "liability_id",
+			"value": "",
+			"type": "string"
+		},
+		{
+			"key": "credit_card_id",
+			"value": "",
+			"type": "string"
+		}
+	]
+}
