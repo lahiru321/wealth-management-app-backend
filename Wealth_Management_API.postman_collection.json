@@ -30,6 +30,30 @@
 			]
 		},
 		{
+			"name": "Recommendations",
+			"item": [
+				{
+					"name": "Get Recommendations",
+					"request": {
+						"method": "GET",
+						"header": [],
+						"url": {
+							"raw": "{{base_url}}/recommendations/{{user_id}}",
+							"host": [
+								"{{base_url}}"
+							],
+							"path": [
+								"recommendations",
+								"{{user_id}}"
+							]
+						},
+						"description": "Generate general financial recommendations using AWS Bedrock based on stored financial data."
+					},
+					"response": []
+				}
+			]
+		},
+		{
 			"name": "Income Management",
 			"item": [
 				{
@@ -657,7 +681,12 @@
 	"variable": [
 		{
 			"key": "base_url",
-			"value": "http://localhost:4000/api",
+			"value": "http://localhost:4001/api",
+			"type": "string"
+		},
+		{
+			"key": "user_id",
+			"value": "test",
 			"type": "string"
 		},
 		{
