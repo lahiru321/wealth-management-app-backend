@@ -98,6 +98,12 @@ backend/
 | `APP_NAME` | `backend` | Application name |
 | `NODE_ENV` | `development` | Environment mode |
 | `MONGODB_URI` | - | MongoDB Atlas connection string |
+| `AWS_REGION` | `us-east-1` | AWS Region for Bedrock |
+| `AWS_ACCESS_KEY_ID` | - | AWS access key (use IAM role in prod) |
+| `AWS_SECRET_ACCESS_KEY` | - | AWS secret access key |
+| `BEDROCK_MODEL_ID` | `anthropic.claude-3-sonnet-20240229-v1:0` | Bedrock model ID |
+| `RECO_MAX_TOKENS` | `600` | Max tokens for recommendations |
+| `RECO_TEMPERATURE` | `0.3` | Sampling temperature for model |
 
 ## API Endpoints
 
@@ -152,6 +158,44 @@ X-Request-ID: d4d4a99f-34f5-4c02-a9b0-e726fe08bc64
 - `POST /api/credit-cards` - Create new credit card record
 - `PUT /api/credit-cards/:id` - Update credit card record
 - `DELETE /api/credit-cards/:id` - Delete credit card record
+
+### Recommendations (AWS Bedrock)
+
+Generates general financial recommendations using AWS Bedrock (Claude 3 Sonnet) based on data stored in the database across incomes, assets, liabilities, and credit cards.
+
+**GET** `/api/recommendations/:userId`
+
+Notes:
+- No authentication required in this app; `userId` is accepted but all stored data is considered per requirements.
+- Rate limited (30 req / 5 min per IP) and cached for ~10 minutes using a hash of the aggregated profile.
+
+Example response:
+```json
+{
+  "summary": {
+    "incomeMonthly": 5000,
+    "totalAssets": 45000,
+    "liquidAssets": 15000,
+    "longTermAssets": 30000,
+    "totalLiabilities": 200000,
+    "creditUtilizationPct": 22.1,
+    "debtToIncomePct": 28.4,
+    "estMonthlyDebtPayments": 1100,
+    "estSavingsRatePct": 78.0
+  },
+  "recommendations": [
+    {
+      "title": "Pay down highest APR balance",
+      "rationale": "May reduce interest costs faster and improve cash flow.",
+      "priority": "high",
+      "actions": ["Allocate extra $200/mo to the highest APR card."]
+    }
+  ],
+  "model": "anthropic.claude-3-sonnet-20240229-v1:0"
+}
+```
+
+Disclaimer: This feature provides general, non-prescriptive financial suggestions and is not financial advice.
 
 ## Enhanced Logging
 
@@ -228,6 +272,19 @@ tail -f logs/error-*.log
 - Error rate monitoring via error logs
 - Performance monitoring via response time logs
 
+## Deployment: AWS Elastic Beanstalk
+
+- Platform: Node.js 22 on Amazon Linux 2023
+- Health check: load balancer queries `/` and `/api/health`
+- Root route: returns 200 JSON `{ status: 'ok', service: 'wealth-management-backend' }`
+- Env vars (set via `eb setenv`): `NODE_ENV`, `PORT=8080`, `APP_NAME`, `MONGODB_URI`, `AWS_REGION`, `AWS_ACCESS_KEY_ID`, `AWS_SECRET_ACCESS_KEY`, `BEDROCK_MODEL_ID`, `RECO_MAX_TOKENS`, `RECO_TEMPERATURE`
+- Config files: `.ebextensions/*.config`, `.platform/nginx/conf.d/proxy.conf`, `.ebignore`
+
+### Operational behavior changes
+
+- Database connection failures no longer terminate the process. The app logs the error and continues serving routes that do not require DB (`GET /`, `GET /api/health`). This prevents EB health checks from failing during transient DB outages.
+- Added explicit root route at `/` to return a 200 status for ELB health checks.
+
 ## Error Handling
 
 All errors return consistent JSON responses:
@@ -273,6 +330,8 @@ All errors return consistent JSON responses:
 - `uuid` - Request ID generation
 - `winston` - Logging framework
 - `winston-daily-rotate-file` - Log rotation
+- `@aws-sdk/client-bedrock-runtime` - AWS Bedrock Runtime client
+- `express-rate-limit` - Rate limiting middleware
 
 ### Development
 - `nodemon` - Auto-reload during development

@@ -51,7 +51,8 @@ const connectDB = async () => {
 
   } catch (error) {
     console.error('[MongoDB] Connection failed:', error.message);
-    process.exit(1);
+    console.warn('[MongoDB] Application will continue without database connection');
+    // Don't exit the process - let the app run without DB
   }
 };
 
